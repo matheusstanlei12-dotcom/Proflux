@@ -1,0 +1,265 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  background: #031427;
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background:
+    linear-gradient(180deg, rgba(3, 20, 39, 0.95), #031427),
+    #031427;
+  color: #ffffff;
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+body::before {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background:
+    linear-gradient(118deg, transparent 0%, rgba(25, 217, 255, 0.12) 24%, transparent 46%),
+    linear-gradient(245deg, transparent 8%, rgba(60, 255, 176, 0.08) 38%, transparent 66%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.035) 0,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px,
+      transparent 84px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.025) 0,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 84px
+    );
+  opacity: 0.45;
+}
+
+::selection {
+  background: rgba(25, 217, 255, 0.35);
+  color: #ffffff;
+}
+
+a {
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.tech-grid {
+  background-image:
+    linear-gradient(rgba(25, 217, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(25, 217, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.08) 34%, transparent 54%);
+  background-size:
+    48px 48px,
+    48px 48px,
+    220px 100%;
+  animation: scan-line 9s linear infinite;
+}
+
+.shine-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.shine-button::before {
+  position: absolute;
+  inset: 0 auto 0 -55%;
+  z-index: -1;
+  width: 45%;
+  content: "";
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.48), transparent);
+  transform: skewX(-18deg);
+  transition: left 0.72s ease;
+}
+
+.shine-button:hover::before {
+  left: 120%;
+}
+
+.data-beam {
+  position: absolute;
+  display: block;
+  height: 1px;
+  overflow: hidden;
+  background: linear-gradient(90deg, transparent, rgba(25, 217, 255, 0.38), transparent);
+  box-shadow: 0 0 22px rgba(25, 217, 255, 0.28);
+  animation: data-beam 5.8s ease-in-out infinite;
+}
+
+.data-beam::after {
+  position: absolute;
+  inset: -1px auto -1px 0;
+  width: 18%;
+  content: "";
+  background: linear-gradient(90deg, transparent, rgba(60, 255, 176, 0.95), transparent);
+  animation: data-pulse 5.8s ease-in-out infinite;
+}
+
+.circuit-flow {
+  background-image:
+    linear-gradient(90deg, rgba(25, 217, 255, 0.11) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(60, 255, 176, 0.08) 1px, transparent 1px),
+    linear-gradient(125deg, transparent 0%, rgba(25, 217, 255, 0.15) 18%, transparent 36%);
+  background-size:
+    72px 72px,
+    72px 72px,
+    280px 100%;
+  animation: circuit-slide 12s linear infinite;
+}
+
+.failure-console::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, transparent, rgba(25, 217, 255, 0.24), transparent) top / 100% 1px
+      no-repeat,
+    linear-gradient(180deg, transparent, rgba(60, 255, 176, 0.18), transparent) right / 1px 100%
+      no-repeat;
+  animation: console-breathe 4.8s ease-in-out infinite;
+}
+
+.failure-console::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background: linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, 0.08) 46%, transparent 62%);
+  transform: translateX(-120%);
+  animation: console-scan 7s ease-in-out infinite;
+}
+
+.failure-step {
+  overflow: hidden;
+}
+
+.failure-step::before {
+  position: absolute;
+  inset: 0 auto 0 8px;
+  width: 1px;
+  content: "";
+  background: linear-gradient(180deg, rgba(60, 255, 176, 0.75), rgba(25, 217, 255, 0.18));
+}
+
+@keyframes scan-line {
+  from {
+    background-position:
+      0 0,
+      0 0,
+      -220px 0;
+  }
+  to {
+    background-position:
+      48px 48px,
+      48px 48px,
+      220px 0;
+  }
+}
+
+@keyframes console-breathe {
+  0%,
+  100% {
+    opacity: 0.48;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes console-scan {
+  0%,
+  45% {
+    transform: translateX(-120%);
+  }
+  72% {
+    transform: translateX(120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes data-beam {
+  0%,
+  100% {
+    opacity: 0.14;
+    transform: translate3d(-12px, 0, 0);
+  }
+  45%,
+  65% {
+    opacity: 0.95;
+    transform: translate3d(18px, 0, 0);
+  }
+}
+
+@keyframes data-pulse {
+  0% {
+    left: -20%;
+  }
+  70%,
+  100% {
+    left: 105%;
+  }
+}
+
+@keyframes circuit-slide {
+  from {
+    background-position:
+      0 0,
+      0 0,
+      -280px 0;
+  }
+  to {
+    background-position:
+      72px 72px,
+      72px 72px,
+      280px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
